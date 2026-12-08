@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>海南旅游路线 · Маршруты Хайнаня</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b0d10;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+#track{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100dvh;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:6px}
+a.zoom{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.slide img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+#bar{position:fixed;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+     background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none;z-index:10;font-size:13px;letter-spacing:.02em}
+#pg{font-variant-numeric:tabular-nums;opacity:.92}
+#dots{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:6px;justify-content:center;z-index:10;pointer-events:none}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
+#dots i.on{background:#fff;width:16px;border-radius:3px}
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:64px;display:flex;align-items:center;justify-content:center;
+     background:rgba(0,0,0,.35);border-radius:8px;z-index:10;font-size:22px;color:#fff;user-select:none;opacity:.55}
+.nav:active{opacity:1}
+#prev{left:6px}#next{right:6px}
+#hint{position:fixed;left:0;right:0;bottom:26px;text-align:center;font-size:11.5px;color:rgba(255,255,255,.45);z-index:9;transition:opacity .6s}
+@media (max-width:640px){.nav{display:none}}
+</style></head>
+<body>
+<div id="bar"><span>Маршруты Хайнаня</span><span id="pg">1 / 6</span></div>
+<div id="track"><div class="slide"><a class="zoom" href="p1.jpg" target="_blank" rel="noopener"><img src="p1.jpg" alt="page 1" loading="eager"></a></div><div class="slide"><a class="zoom" href="p2.jpg" target="_blank" rel="noopener"><img src="p2.jpg" alt="page 2" loading="lazy"></a></div><div class="slide"><a class="zoom" href="p3.jpg" target="_blank" rel="noopener"><img src="p3.jpg" alt="page 3" loading="lazy"></a></div><div class="slide"><a class="zoom" href="p4.jpg" target="_blank" rel="noopener"><img src="p4.jpg" alt="page 4" loading="lazy"></a></div><div class="slide"><a class="zoom" href="p5.jpg" target="_blank" rel="noopener"><img src="p5.jpg" alt="page 5" loading="lazy"></a></div><div class="slide"><a class="zoom" href="p6.jpg" target="_blank" rel="noopener"><img src="p6.jpg" alt="page 6" loading="lazy"></a></div></div>
+<div class="nav" id="prev">‹</div><div class="nav" id="next">›</div>
+<div id="dots"></div>
+<div id="hint">左右滑动翻页</div>
+<script>
+var track=document.getElementById('track'),pg=document.getElementById('pg'),dots=document.getElementById('dots');
+var n=track.children.length,cur=1;
+for(var i=0;i<n;i++){var d=document.createElement('i');dots.appendChild(d);}
+function upd(){var i=Math.round(track.scrollLeft/track.clientWidth)+1;if(i<1)i=1;if(i>n)i=n;
+  if(i!==cur){cur=i;} pg.textContent=cur+' / '+n;
+  for(var k=0;k<dots.children.length;k++)dots.children[k].className=(k===cur-1?'on':'');}
+track.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+document.getElementById('prev').onclick=function(){track.scrollBy({left:-track.clientWidth,behavior:'smooth'})};
+document.getElementById('next').onclick=function(){track.scrollBy({left:track.clientWidth,behavior:'smooth'})};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' ')document.getElementById('next').click();
+  if(e.key==='ArrowLeft')document.getElementById('prev').click();});
+var h=document.getElementById('hint');
+setTimeout(function(){h.style.opacity=0},4000);
+upd();
+</script>
+</body></html>
